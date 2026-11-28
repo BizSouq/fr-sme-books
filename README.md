@@ -37,7 +37,7 @@ Frappe Books started as a desktop app that keeps one company in one file on one 
 - **Inventory**: Stock entries, delivery notes, purchase receipts, batches, serial numbers, and FIFO valuation, with the Stock Ledger and Stock Balance reports.
 - **Point of Sale**: POS shifts, checkout, barcode scanning, pricing rules, coupons, and loyalty points.
 - **Phone App**: A phone layout with bottom tabs. Install it from the browser to your home screen.
-- **Regional**: India GST with the GSTR-1 and GSTR-2 reports, Swiss fields, and translations for more than 15 languages.
+- **Regional**: India GST with the GSTR-1 and GSTR-2 reports, Swiss fields, and translations for more than 15 languages, including Bangla (Bangladesh).
 
 <div align="center">
 	<img src="./docs/images/desktop-invoice.png" alt="Sales invoice"/>
