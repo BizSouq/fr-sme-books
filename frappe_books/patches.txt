@@ -6,6 +6,7 @@
 # Patches added in this section will be executed after doctypes are migrated
 frappe_books.patches.seed_item_attributes
 frappe_books.patches.seed_label_templates
+frappe_books.patches.add_bangla_language
 
 [post_fixture_sync]
 # Patches added in this section will be executed after fixtures and customizations
