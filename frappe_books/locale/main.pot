@@ -588,6 +588,10 @@ msgstr ""
 msgid "Add to label"
 msgstr ""
 
+#: frontend/src/components/ItemVariants/VariantQuickCreate.vue:86
+msgid "Add to row"
+msgstr ""
+
 #. Placeholder of the terms field in DocType 'Books Delivery Note'
 #. Placeholder of the terms field in DocType 'Books Purchase Receipt'
 #: frappe_books/frappe_books/doctype/books_delivery_note/books_delivery_note.json
@@ -2976,6 +2980,10 @@ msgstr ""
 msgid "Create a return from the original {0}."
 msgstr ""
 
+#: frontend/src/components/ItemVariants/VariantQuickCreate.vue:86
+msgid "Create and add to row"
+msgstr ""
+
 #: frontend/src/pages/ListView/List.vue:242
 msgid "Create one to get started."
 msgstr ""
@@ -3017,9 +3025,19 @@ msgstr ""
 msgid "Created a record"
 msgstr ""
 
+#: frontend/src/components/ItemVariants/VariantQuickCreate.vue:257
+#, python-brace-format
+msgid "Created {0}"
+msgstr ""
+
 #: frontend/src/components/ItemVariants/VariantCreatorDialog.vue:198
 #, python-brace-format
 msgid "Created {0} items"
+msgstr ""
+
+#: frontend/src/components/ItemVariants/VariantQuickCreate.vue:173
+#, python-brace-format
+msgid "Creates {0} - {1}"
 msgstr ""
 
 #: frappe_books/frappe_books/doctype/books_setup_wizard/books_setup_wizard.js:17
@@ -4821,6 +4839,10 @@ msgstr ""
 
 #: frontend/reports/AccountReport.ts:95 frontend/reports/AccountReport.ts:96
 msgid "From Year"
+msgstr ""
+
+#: frontend/src/pages/QuickEditForm.vue:228
+msgid "From article"
 msgstr ""
 
 #. Label of the fullname (Data) field in DocType 'Books Accounting Settings'
@@ -7000,6 +7022,10 @@ msgstr ""
 msgid "New entry"
 msgstr ""
 
+#: frontend/src/pages/QuickEditForm.vue:227
+msgid "New item"
+msgstr ""
+
 #: frontend/models/baseModels/ItemPrice/ItemPrice.ts:39
 msgid "New item price"
 msgstr ""
@@ -8249,12 +8275,20 @@ msgstr ""
 msgid "Pick import columns"
 msgstr ""
 
+#: frontend/src/components/ItemVariants/VariantQuickCreate.vue:162
+msgid "Pick one of each to continue."
+msgstr ""
+
 #: frontend/src/pages/POS/VariantSelectionModal.vue:4
 msgid "Pick size or color"
 msgstr ""
 
 #: frontend/src/components/ItemVariants/ItemVariantsSection.vue:48
 msgid "Pick sizes and colors"
+msgstr ""
+
+#: frontend/src/components/ItemVariants/VariantQuickCreate.vue:5
+msgid "Pick the article, then the size and color that is missing. Books makes the item and puts it on your row."
 msgstr ""
 
 #: frontend/src/pages/Labels/PrintLabels.vue:129
@@ -12605,6 +12639,11 @@ msgstr ""
 msgid "{0} A4 sheets"
 msgstr ""
 
+#: frontend/src/components/ItemVariants/VariantQuickCreate.vue:166
+#, python-brace-format
+msgid "{0} already exists. It goes on the row as it is."
+msgstr ""
+
 #: frappe_books/frappe_books/doctype/books_pos_opening_entry/books_pos_opening_entry.py:100
 #, python-brace-format
 msgid "{0} already has an open POS shift."
@@ -13081,4 +13120,3 @@ msgstr ""
 #, python-brace-format
 msgid "{0}: {1} in stock"
 msgstr ""
-

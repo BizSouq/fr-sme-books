@@ -34,9 +34,13 @@ export async function setLinkOnParent(
   }
 }
 
+/** The event a new record fires to link another record in its place, as an item a size of an article. */
+export const LINK_INSTEAD = 'linkInstead';
+
 /**
  * Link a record created from a link control to the parent that was open when
  * it was created, even if the control has unmounted before the record saves.
+ * A form can also link another record instead by firing `LINK_INSTEAD` on it.
  */
 export function linkOnSave(
   doc: FrappeDoc,
@@ -44,10 +48,17 @@ export function linkOnSave(
   fieldname: string | undefined,
   afterLink: (name: string) => void
 ) {
-  doc.once('afterSync', async () => {
-    await setLinkOnParent(parentDoc, fieldname, doc.name!);
-    afterLink(doc.name!);
-  });
+  const link = async (name: string) => {
+    doc.off('afterSync', onSync);
+    doc.off(LINK_INSTEAD, onInstead);
+    await setLinkOnParent(parentDoc, fieldname, name);
+    afterLink(name);
+  };
+  const onSync = async () => await link(doc.name!);
+  const onInstead = async (name: unknown) => await link(String(name));
+
+  doc.once('afterSync', onSync);
+  doc.once(LINK_INSTEAD, onInstead);
 }
 
 /** Names of the documents linking to `doc`, newest first, by schema in schema order. */
