@@ -591,6 +591,10 @@ msgstr "কর যোগ করুন"
 msgid "Add to label"
 msgstr "লেবেলে যোগ করুন"
 
+#: frontend/src/components/ItemVariants/VariantQuickCreate.vue:86
+msgid "Add to row"
+msgstr "সারিতে যোগ করুন"
+
 #. Placeholder of the terms field in DocType 'Books Delivery Note'
 #. Placeholder of the terms field in DocType 'Books Purchase Receipt'
 #: frappe_books/frappe_books/doctype/books_delivery_note/books_delivery_note.json
@@ -2979,6 +2983,10 @@ msgstr "মূল চালান থেকে একটি ফেরত তৈ�
 msgid "Create a return from the original {0}."
 msgstr "মূল {0} থেকে একটি ফেরত তৈরি করুন।"
 
+#: frontend/src/components/ItemVariants/VariantQuickCreate.vue:86
+msgid "Create and add to row"
+msgstr "তৈরি করে সারিতে যোগ করুন"
+
 #: frontend/src/pages/ListView/List.vue:242
 msgid "Create one to get started."
 msgstr "শুরু করতে একটি তৈরি করুন।"
@@ -3020,10 +3028,20 @@ msgstr "তৈরি করেছেন"
 msgid "Created a record"
 msgstr "একটি রেকর্ড তৈরি করা হয়েছে"
 
+#: frontend/src/components/ItemVariants/VariantQuickCreate.vue:257
+#, python-brace-format
+msgid "Created {0}"
+msgstr "{0} তৈরি করা হয়েছে"
+
 #: frontend/src/components/ItemVariants/VariantCreatorDialog.vue:198
 #, python-brace-format
 msgid "Created {0} items"
 msgstr "{0}টি পণ্য তৈরি করা হয়েছে"
+
+#: frontend/src/components/ItemVariants/VariantQuickCreate.vue:173
+#, python-brace-format
+msgid "Creates {0} - {1}"
+msgstr "তৈরি হবে {0} - {1}"
 
 #: frappe_books/frappe_books/doctype/books_setup_wizard/books_setup_wizard.js:17
 msgid "Creating the chart of accounts and defaults…"
@@ -4825,6 +4843,10 @@ msgstr "শুরুর তারিখ"
 #: frontend/reports/AccountReport.ts:95 frontend/reports/AccountReport.ts:96
 msgid "From Year"
 msgstr "শুরুর বছর"
+
+#: frontend/src/pages/QuickEditForm.vue:228
+msgid "From article"
+msgstr "মূল পণ্য থেকে"
 
 #. Label of the fullname (Data) field in DocType 'Books Accounting Settings'
 #. Placeholder of the customer_name field in DocType 'Books Customer'
@@ -7003,6 +7025,10 @@ msgstr "নতুন নকশা"
 msgid "New entry"
 msgstr "নতুন এন্ট্রি"
 
+#: frontend/src/pages/QuickEditForm.vue:227
+msgid "New item"
+msgstr "নতুন পণ্য"
+
 #: frontend/models/baseModels/ItemPrice/ItemPrice.ts:39
 msgid "New item price"
 msgstr "নতুন পণ্যের মূল্য"
@@ -8252,6 +8278,10 @@ msgstr "কলাম বাছাই করুন"
 msgid "Pick import columns"
 msgstr "ইমপোর্টের কলাম বাছাই করুন"
 
+#: frontend/src/components/ItemVariants/VariantQuickCreate.vue:162
+msgid "Pick one of each to continue."
+msgstr "এগিয়ে যেতে প্রতিটি থেকে একটি বাছুন।"
+
 #: frontend/src/pages/POS/VariantSelectionModal.vue:4
 msgid "Pick size or color"
 msgstr "মাপ বা রং বাছাই করুন"
@@ -8259,6 +8289,10 @@ msgstr "মাপ বা রং বাছাই করুন"
 #: frontend/src/components/ItemVariants/ItemVariantsSection.vue:48
 msgid "Pick sizes and colors"
 msgstr "মাপ ও রং বাছাই করুন"
+
+#: frontend/src/components/ItemVariants/VariantQuickCreate.vue:5
+msgid "Pick the article, then the size and color that is missing. Books makes the item and puts it on your row."
+msgstr "মূল পণ্য বাছুন, তারপর যে মাপ ও রং নেই তা বাছুন। বুকস পণ্যটি তৈরি করে আপনার সারিতে বসিয়ে দেবে।"
 
 #: frontend/src/pages/Labels/PrintLabels.vue:129
 msgid "Pick the items to label"
@@ -12608,6 +12642,11 @@ msgstr "আগে ছিল"
 msgid "{0} A4 sheets"
 msgstr "{0}টি A4 পাতা"
 
+#: frontend/src/components/ItemVariants/VariantQuickCreate.vue:166
+#, python-brace-format
+msgid "{0} already exists. It goes on the row as it is."
+msgstr "{0} আগে থেকেই আছে। এটি যেমন আছে তেমনই সারিতে বসবে।"
+
 #: frappe_books/frappe_books/doctype/books_pos_opening_entry/books_pos_opening_entry.py:100
 #, python-brace-format
 msgid "{0} already has an open POS shift."
@@ -13084,4 +13123,3 @@ msgstr "{0}% ছাড়"
 #, python-brace-format
 msgid "{0}: {1} in stock"
 msgstr "{0}: মজুদে {1}"
-

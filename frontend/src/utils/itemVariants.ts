@@ -175,3 +175,59 @@ export function getRateField(doc: {
     fields.includes(fieldname)
   );
 }
+
+/** The variant that has exactly these values, one per attribute, if the article has it yet. */
+export function findVariant(
+  data: VariantData,
+  values: Record<string, string>
+): Variant | undefined {
+  return data.variants.find((variant) =>
+    data.attributes.every(
+      ({ attribute }) =>
+        !!values[attribute] && variant.values[attribute] === values[attribute]
+    )
+  );
+}
+
+/**
+ * The texts to look an article up by when a typed item name is missing:
+ * "Oxford Black 42" may be the size and color of "Oxford", so the text, then
+ * the text without each last word in turn.
+ */
+export function getArticleQueries(text: string): string[] {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  return words.map((_, idx) => words.slice(0, words.length - idx).join(' '));
+}
+
+/**
+ * The value of each attribute that a typed name holds as a word, like 42 and
+ * Black in "Oxford Black 42". A value matches by itself or its abbreviation,
+ * in any case; a value of many words matches when the text holds all of them.
+ */
+export function guessVariantValues(
+  attributes: VariantAttribute[],
+  text: string
+): Record<string, string> {
+  const words = new Set(
+    text
+      .toLowerCase()
+      .split(/[\s/,\-]+/)
+      .filter(Boolean)
+  );
+  const holds = (label: string | undefined) => {
+    const parts = (label ?? '').toLowerCase().split(/\s+/).filter(Boolean);
+    return parts.length > 0 && parts.every((part) => words.has(part));
+  };
+
+  const guessed: Record<string, string> = {};
+  for (const { attribute, values } of attributes) {
+    const match = values.find(
+      ({ value, abbreviation }) => holds(value) || holds(abbreviation)
+    );
+    if (match) {
+      guessed[attribute] = match.value;
+    }
+  }
+
+  return guessed;
+}

@@ -128,3 +128,50 @@ test('the size sheet adds a row for each size given a quantity', () => {
     ]
   );
 });
+
+test('a missing name is looked up as an article without each last word', () => {
+  const { getArticleQueries } = itemVariants;
+  assert.deepEqual(getArticleQueries('  Oxford Black 42 '), [
+    'Oxford Black 42',
+    'Oxford Black',
+    'Oxford',
+  ]);
+  assert.deepEqual(getArticleQueries(''), []);
+});
+
+test('a typed name picks the sizes and colors it holds', () => {
+  const { guessVariantValues } = itemVariants;
+  const attributes = [
+    ...shoe.attributes,
+    {
+      attribute: 'Fit',
+      values: [{ value: 'Extra Wide', abbreviation: 'XW' }, { value: 'Wide' }],
+    },
+  ];
+
+  assert.deepEqual(guessVariantValues(attributes, 'oxford black 42 xw'), {
+    'Shoe Size': '42',
+    Color: 'Black',
+    Fit: 'Extra Wide',
+  });
+  assert.deepEqual(guessVariantValues(attributes, 'Oxford Red/40 wide'), {
+    'Shoe Size': '40',
+    Color: 'Red',
+    Fit: 'Wide',
+  });
+  assert.deepEqual(guessVariantValues(attributes, 'Oxford'), {});
+});
+
+test('a variant is found only by a value of every attribute', () => {
+  const { findVariant } = itemVariants;
+
+  assert.equal(
+    findVariant(shoe, { 'Shoe Size': '41', Color: 'White' })?.name,
+    'R-41-WHT'
+  );
+  assert.equal(
+    findVariant(shoe, { 'Shoe Size': '42', Color: 'White' }),
+    undefined
+  );
+  assert.equal(findVariant(shoe, { 'Shoe Size': '41' }), undefined);
+});

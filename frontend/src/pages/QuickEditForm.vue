@@ -6,9 +6,28 @@
     @update:open="(open: boolean) => !open && routeToPrevious()"
   >
     <div class="px-4">
-      <TwoColumnForm v-if="doc" ref="form" :doc="doc" :fields="sheetFields" />
-      <FormSkeleton v-else class="py-4" />
-      <MobileSheetFooter v-if="doc?.canSave || doc?.canSubmit" class="*:flex-1">
+      <FrappeTabButtons
+        v-if="canPickVariant"
+        v-model="mode"
+        class="mb-3"
+        :options="modeOptions"
+      />
+      <VariantQuickCreate
+        v-if="canPickVariant"
+        v-show="mode === 'variant'"
+        class="-mx-3"
+        :typed="typedName"
+        @matched="mode = 'variant'"
+        @done="linkVariant"
+      />
+      <template v-if="mode === 'new'">
+        <TwoColumnForm v-if="doc" ref="form" :doc="doc" :fields="sheetFields" />
+        <FormSkeleton v-else class="py-4" />
+      </template>
+      <MobileSheetFooter
+        v-if="mode === 'new' && (doc?.canSave || doc?.canSubmit)"
+        class="*:flex-1"
+      >
         <FrappeButton
           v-if="doc.canSave"
           size="lg"
@@ -37,10 +56,13 @@
         {{ title }}
       </h2>
       <!-- Subtle: the page beside the panel keeps the one solid button. -->
-      <FrappeButton v-if="doc?.canSave" @click="sync">
+      <FrappeButton v-if="mode === 'new' && doc?.canSave" @click="sync">
         {{ t`Save` }}
       </FrappeButton>
-      <FrappeButton v-else-if="doc?.canSubmit" @click="submit">
+      <FrappeButton
+        v-else-if="mode === 'new' && doc?.canSubmit"
+        @click="submit"
+      >
         {{ t`Submit` }}
       </FrappeButton>
 
@@ -56,7 +78,25 @@
     <FrappeScrollArea class="min-h-0 flex-1" viewport-class="pb-10">
       <FormSkeleton v-if="!doc" class="p-3" />
       <div
-        v-if="doc && (imageField || isTitleEditable)"
+        v-if="canPickVariant"
+        class="border-b border-outline-gray-1 p-3"
+        data-testid="item-create-mode"
+      >
+        <FrappeTabButtons
+          v-model="mode"
+          class="w-full [&_button]:flex-1"
+          :options="modeOptions"
+        />
+      </div>
+      <VariantQuickCreate
+        v-if="canPickVariant"
+        v-show="mode === 'variant'"
+        :typed="typedName"
+        @matched="mode = 'variant'"
+        @done="linkVariant"
+      />
+      <div
+        v-if="mode === 'new' && doc && (imageField || isTitleEditable)"
         class="flex min-h-14 items-center gap-3 border-b border-outline-gray-1 p-3"
       >
         <AttachImage
@@ -81,7 +121,7 @@
 
       <!-- Rest of the form -->
       <TwoColumnForm
-        v-if="doc"
+        v-if="doc && mode === 'new'"
         ref="form"
         class="w-full"
         :doc="doc"
@@ -96,15 +136,20 @@ import {
   BottomSheet as FrappeBottomSheet,
   Button as FrappeButton,
   ScrollArea as FrappeScrollArea,
+  TabButtons as FrappeTabButtons,
 } from 'frappe-ui';
 import { DocValue } from 'fyo/core/types';
 import { Field, Schema } from 'schemas/types';
 import AttachImage from 'src/components/Controls/AttachImage.vue';
 import FormControl from 'src/components/Controls/FormControl.vue';
+import VariantQuickCreate from 'src/components/ItemVariants/VariantQuickCreate.vue';
 import TwoColumnForm from 'src/components/TwoColumnForm.vue';
 import MobileSheetFooter from 'src/mobile/MobileSheetFooter.vue';
 import FormSkeleton from 'src/pages/CommonForm/FormSkeleton.vue';
 import { handleErrorWithDialog } from 'src/errorHandling';
+import { getCount } from 'src/frappe/api';
+import { forgetFrappeDoc } from 'src/frappe/documents';
+import { LINK_INSTEAD } from 'src/utils/doc';
 import { getField, getFields, getSchema } from 'src/frappe/registry';
 import { useBooksDoc } from 'src/frappe/useBooksDoc';
 import { shortcutsKey } from 'src/utils/injectionKeys';
@@ -124,7 +169,9 @@ export default defineComponent({
     FrappeBottomSheet,
     FrappeButton,
     FrappeScrollArea,
+    FrappeTabButtons,
     FormControl,
+    VariantQuickCreate,
     FormSkeleton,
     MobileSheetFooter,
     TwoColumnForm,
@@ -164,12 +211,27 @@ export default defineComponent({
     return {
       titleField: null,
       imageField: null,
+      canPickVariant: false,
+      mode: 'new',
     } as {
       titleField: null | Field;
       imageField: null | Field;
+      /** Whether a new item for a row can instead be a size or color of an article. */
+      canPickVariant: boolean;
+      mode: 'new' | 'variant';
     };
   },
   computed: {
+    modeOptions() {
+      return [
+        { label: this.t`New item`, value: 'new' },
+        { label: this.t`From article`, value: 'variant' },
+      ];
+    },
+    /** The name typed in the row's item search, which the new item starts with. */
+    typedName(): string {
+      return String(this.doc?.item_name ?? '');
+    },
     letterPlaceHolder() {
       if (!this.doc) {
         return '';
@@ -253,6 +315,34 @@ export default defineComponent({
       }
 
       focusOrSelectFormControl(this.doc, this.$refs.titleControl, false);
+      await this.setCanPickVariant();
+    },
+    async setCanPickVariant() {
+      const doc = this.doc;
+      if (
+        this.schemaName !== 'Item' ||
+        !doc?.notInserted ||
+        !doc.hasListener(LINK_INSTEAD)
+      ) {
+        return;
+      }
+
+      try {
+        this.canPickVariant =
+          (await getCount('Books Item', [['has_variants', '=', 1]], [])) > 0;
+      } catch {
+        this.canPickVariant = false;
+      }
+    },
+    /** Puts an article's size or color on the row in place of the new item. */
+    async linkVariant(name: string) {
+      const doc = this.doc;
+      if (!doc) {
+        return;
+      }
+
+      forgetFrappeDoc(doc);
+      await doc.trigger(LINK_INSTEAD, name);
     },
     setFields() {
       const titleFieldName = this.schema.titleField ?? 'name';
